@@ -76,6 +76,8 @@ async function runDailyVerseDispatch(request) {
 
   const { searchParams } = new URL(request.url);
   const forceAll = searchParams.get("force") === "1";
+  const dailyBatchMode =
+    searchParams.get("mode") === "daily" || process.env.CRON_DISPATCH_MODE === "daily";
 
   const now = new Date();
   const subscriptions = await listPushSubscriptions();
@@ -95,11 +97,13 @@ async function runDailyVerseDispatch(request) {
         continue;
       }
 
-      const targetHour = Number(String(record.time || "07:00").split(":")[0]);
-      const currentHour = getLocalHourInTimeZone(now, tz);
-      if (currentHour < targetHour) {
-        skipped += 1;
-        continue;
+      if (!dailyBatchMode) {
+        const targetHour = Number(String(record.time || "07:00").split(":")[0]);
+        const currentHour = getLocalHourInTimeZone(now, tz);
+        if (currentHour < targetHour) {
+          skipped += 1;
+          continue;
+        }
       }
     }
 

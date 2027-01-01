@@ -44,8 +44,8 @@ Buka [http://localhost:3000](http://localhost:3000).
    - `CRON_SECRET` (string acak panjang untuk mengamankan `/api/cron/daily-verse`)
    - `UPSTASH_REDIS_REST_URL` & `UPSTASH_REDIS_REST_TOKEN` (jika deploy di serverless Vercel; kosongkan jika deploy di VPS/Node karena otomatis memakai `.data/push-subscriptions.json`).
 4. Jadwal cron:
-   - File `vercel.json` sudah menyiapkan cron per jam (`0 * * * *`) ke `/api/cron/daily-verse`.
-   - Untuk Vercel Hobby (1×/hari) atau VPS, jadwalkan HTTP request dengan header `Authorization: Bearer <CRON_SECRET>` ke `/api/cron/daily-verse` (mis. via crontab atau GitHub Actions).
+   - File `vercel.json` sudah kompatibel dengan **Vercel Hobby (gratis)** dengan jadwal harian `0 0 * * *` (00:00 UTC = **07:00 WIB** / 08:00 WITA / 09:00 WIT) ke `/api/cron/daily-verse?mode=daily` sehingga seluruh pelanggan menerima Ayat Hari Ini 1×/hari tanpa ada yang terlewat.
+   - Jika ingin pengiriman presisi mengikuti jam pilihan masing-masing pengguna (per jam), gunakan cron eksternal gratis (mis. GitHub Actions / cron-job.org / crontab VPS) yang memanggil `/api/cron/daily-verse` (tanpa `?mode=daily`) setiap jam dengan header `Authorization: Bearer <CRON_SECRET>`.
 
 ## Brand & Aset Marketing
 
