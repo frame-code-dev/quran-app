@@ -28,15 +28,15 @@ export async function generateMetadata({ params }) {
     const data = await res.json();
     if (data?.data) {
       return {
-        title: `Surat ${data.data.namaLatin} (${data.data.nama}) — Al-Qur'an Al-Karim`,
-        description: `Baca Surat ${data.data.namaLatin} lengkap dengan terjemahan Indonesia, tafsir Kemenag RI, murattal 5 qari, mode mushaf fokus, dan muraja'ah hafalan.`,
+        title: `Surat ${data.data.namaLatin} (${data.data.nama})`,
+        description: `Singgah sejenak membaca Surat ${data.data.namaLatin} lengkap dengan terjemahan Indonesia, tafsir Kemenag RI, murattal 5 qari, mode mushaf fokus, dan muraja'ah hafalan.`,
       };
     }
   } catch {
     // fallback
   }
   return {
-    title: "Surat — Al-Qur'an Al-Karim",
+    title: "Surat",
   };
 }
 

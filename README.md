@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# SINGGAH
 
-## Getting Started
+> **Tempat berhenti sejenak untuk membaca dan merenung.**
 
-First, run the development server:
+**SINGGAH** adalah ruang baca Al-Qur'an digital (PWA) yang tenang, privat, dan bebas iklan — dibangun dengan Next.js (App Router) dan sumber teks Arab, terjemahan, serta Tafsir Kemenag RI dari [equran.id](https://equran.id/apiv2).
+
+## Fitur Utama
+
+- **114 Surat & Pencarian Cerdas**: Cari berdasarkan nama surat, pola `surat:ayat` (mis. `2:255`), atau topik kehidupan (ketenangan, sabar, rezeki, keluarga).
+- **3 Mode Membaca**: Tilawah Per-Ayat, **Mode Mushaf Fokus**, dan **Muraja'ah Hafalan** dengan pelacakan status *mutqin/proses* lokal.
+- **Tafsir Kemenag RI & Catatan Hati**: Baca tafsir lengkap, intisari hikmah, dan simpan jurnal tadabbur pribadi di perangkat Anda.
+- **Murattal 5 Qari & Ruang Khusyuk**: Audio per-ayat/per-surat, ulangi rentang ayat, Picture-in-Picture, dan suara alam (hujan, angin, malam).
+- **Kartu Ayat 9:16**: Buat dan bagikan kartu ayat estetik beridentitas SINGGAH ke WhatsApp atau Instagram Story.
+- **Notifikasi Ayat Hari Ini (Dual-Layer)**:
+  - **Layer 1 (Aktif Langsung — PWA/SW Lokal)**: Pengingat ayat harian dengan pilihan jam, tombol uji coba, catch-up otomatis saat app aktif, dan *Periodic Background Sync* pada Android Chrome PWA.
+  - **Layer 2 (True Background Web Push + Cron)**: Siap aktif penuh saat deploy (notifikasi tiba walau browser tertutup, mendukung Android, Desktop, dan iOS 16.4+ PWA).
+- **3 Tema Bacaan**: Kertas Mushaf (default hangat), Terang Bersih, dan Malam Teduh.
+
+## Menjalankan Secara Lokal
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+> **Catatan Service Worker PWA**: `@ducanh2912/next-pwa` menonaktifkan Service Worker saat `npm run dev`. Untuk menguji Service Worker notifikasi (`notificationclick`, `push`, `periodicsync`) secara penuh, jalankan build produksi:
+> ```bash
+> npm run build && npm run start
+> ```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Mengaktifkan Notifikasi Web Push (Layer 2 — Background)
 
-## Learn More
+1. Salin `.env.example` menjadi `.env.local`.
+2. Generate pasangan kunci VAPID:
+   ```bash
+   npx web-push generate-vapid-keys
+   ```
+3. Isi variabel berikut di environment deploy (Vercel / VPS):
+   - `NEXT_PUBLIC_VAPID_PUBLIC_KEY`
+   - `VAPID_PRIVATE_KEY`
+   - `VAPID_SUBJECT` (contoh: `mailto:hello@singgah.app`)
+   - `CRON_SECRET` (string acak panjang untuk mengamankan `/api/cron/daily-verse`)
+   - `UPSTASH_REDIS_REST_URL` & `UPSTASH_REDIS_REST_TOKEN` (jika deploy di serverless Vercel; kosongkan jika deploy di VPS/Node karena otomatis memakai `.data/push-subscriptions.json`).
+4. Jadwal cron:
+   - File `vercel.json` sudah menyiapkan cron per jam (`0 * * * *`) ke `/api/cron/daily-verse`.
+   - Untuk Vercel Hobby (1×/hari) atau VPS, jadwalkan HTTP request dengan header `Authorization: Bearer <CRON_SECRET>` ke `/api/cron/daily-verse` (mis. via crontab atau GitHub Actions).
 
-To learn more about Next.js, take a look at the following resources:
+## Brand & Aset Marketing
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- Panduan Brand & Logo: [docs/brand-guidelines.md](docs/brand-guidelines.md)
+- Aset 4 Feed Instagram (1 Hero Full + 3 Feed seri selaras, `1080×1350`): `marketing/instagram/`

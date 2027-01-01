@@ -273,15 +273,15 @@ export default function VerseStoryModal({ isOpen, onClose, verseData }) {
       }
     }
 
-    // 9. Restrained Editorial Footer
-    const footerY = height - 130;
-    ctx.font = "600 24px 'Lora', Georgia, serif";
+    // 9. Restrained Editorial Footer — SINGGAH
+    const footerY = height - 134;
+    ctx.font = "600 26px 'Lora', Georgia, serif";
     ctx.fillStyle = theme.accent;
-    ctx.fillText("Al-Qur'an Al-Karim", centerX, footerY);
+    ctx.fillText("S I N G G A H", centerX, footerY);
 
     ctx.font = "400 18px 'Plus Jakarta Sans', sans-serif";
     ctx.fillStyle = theme.brand;
-    ctx.fillText("Tilawah • Tafsir • Muraja'ah", centerX, footerY + 34);
+    ctx.fillText("Tempat berhenti sejenak untuk membaca dan merenung", centerX, footerY + 34);
 
     return canvas;
   }, [selectedTheme, verseData, showLatin, showTranslation, arabicFontSize]);
@@ -293,7 +293,7 @@ export default function VerseStoryModal({ isOpen, onClose, verseData }) {
       if (!canvas) return;
       const a = document.createElement("a");
       a.href = canvas.toDataURL("image/png");
-      a.download = `kartu-ayat-${verseData?.suratNamaLatin || "quran"}-${verseData?.nomorAyat || 1}.png`;
+      a.download = `singgah-ayat-${verseData?.suratNamaLatin || "quran"}-${verseData?.nomorAyat || 1}.png`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -307,7 +307,7 @@ export default function VerseStoryModal({ isOpen, onClose, verseData }) {
   const handleFallbackShare = (shareText, canvas) => {
     const a = document.createElement("a");
     a.href = canvas.toDataURL("image/png");
-    a.download = `kartu-ayat-${verseData?.suratNamaLatin}-${verseData?.nomorAyat}.png`;
+    a.download = `singgah-ayat-${verseData?.suratNamaLatin}-${verseData?.nomorAyat}.png`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -323,14 +323,14 @@ export default function VerseStoryModal({ isOpen, onClose, verseData }) {
       const canvas = await drawStoryToCanvas();
       if (!canvas) return;
 
-      const shareText = `QS. ${verseData.suratNamaLatin} : ${verseData.nomorAyat}\n\n"${verseData.teksIndonesia}"`;
+      const shareText = `QS. ${verseData.suratNamaLatin} : ${verseData.nomorAyat}\n\n"${verseData.teksIndonesia}"\n\n— SINGGAH (Tempat berhenti sejenak untuk membaca dan merenung)`;
 
       if (navigator.share && navigator.canShare) {
         canvas.toBlob(async (blob) => {
           if (!blob) return;
           const file = new File(
             [blob],
-            `kartu-ayat-${verseData.suratNamaLatin}-${verseData.nomorAyat}.png`,
+            `singgah-ayat-${verseData.suratNamaLatin}-${verseData.nomorAyat}.png`,
             { type: "image/png" }
           );
           if (navigator.canShare({ files: [file] })) {
@@ -361,7 +361,7 @@ export default function VerseStoryModal({ isOpen, onClose, verseData }) {
 
   const handleCopyCaption = () => {
     if (!verseData) return;
-    const text = `QS. ${verseData.suratNamaLatin} : ${verseData.nomorAyat}\n\n${verseData.teksArab}\n\n"${verseData.teksIndonesia}"`;
+    const text = `QS. ${verseData.suratNamaLatin} : ${verseData.nomorAyat}\n\n${verseData.teksArab}\n\n"${verseData.teksIndonesia}"\n\n— SINGGAH`;
     navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -443,10 +443,12 @@ export default function VerseStoryModal({ isOpen, onClose, verseData }) {
                     </div>
 
                     <div className="text-center pt-2 border-t border-current/15">
-                      <p className="font-editorial text-[10px] font-semibold">
-                        Al-Qur&apos;an Al-Karim
+                      <p className="font-editorial text-[10px] font-semibold tracking-[0.18em] uppercase">
+                        SINGGAH
                       </p>
-                      <p className="text-[8px] opacity-65">Tilawah • Tafsir • Muraja&apos;ah</p>
+                      <p className="text-[7.5px] opacity-70 mt-0.5">
+                        Tempat berhenti sejenak untuk membaca &amp; merenung
+                      </p>
                     </div>
                   </div>
                 </div>

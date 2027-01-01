@@ -1,7 +1,7 @@
 {
-  "name": "Al-Qur'an Al-Karim — Tilawah, Tafsir & Muraja'ah",
-  "short_name": "Al-Qur'an",
-  "description": "Ruang baca Al-Qur'an digital yang tenang dengan terjemahan Indonesia, murattal multi-qari, mode mushaf fokus, muraja'ah hafalan, dan tadabbur.",
+  "name": "SINGGAH — Tempat Berhenti Sejenak untuk Membaca dan Merenung",
+  "short_name": "SINGGAH",
+  "description": "Tempat berhenti sejenak untuk membaca dan merenung. Ruang baca Al-Qur'an digital yang tenang dengan terjemahan Indonesia, tafsir Kemenag RI, murattal 5 qari, mode mushaf fokus, muraja'ah hafalan, dan pengingat ayat harian.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F7F4EC",

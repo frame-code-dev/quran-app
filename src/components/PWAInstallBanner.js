@@ -116,9 +116,9 @@ export default function PWAInstallBanner() {
             <div className="flex items-center gap-2.5">
               <Download className="w-4 h-4 text-emerald-300 shrink-0" />
               <p className="text-stone-100 leading-snug">
-                <strong className="font-semibold">Pasang di Layar Utama</strong>{" "}
+                <strong className="font-semibold">Pasang SINGGAH di Layar Utama</strong>{" "}
                 <span className="text-stone-300 hidden sm:inline">
-                  untuk membuka mushaf lebih cepat dan membaca surat secara offline.
+                  untuk membuka mushaf lebih cepat, membaca offline, dan menerima pengingat ayat harian.
                 </span>
               </p>
             </div>
@@ -153,7 +153,7 @@ export default function PWAInstallBanner() {
         <div className="surface-card rounded-2xl w-full p-5 shadow-2xl border border-theme">
           <div className="flex items-center justify-between mb-3">
             <h2 id="ios-install-title" className="font-editorial font-semibold ink-primary text-base">
-              Pasang di iPhone / iPad
+              Pasang SINGGAH di iPhone / iPad
             </h2>
             <button
               type="button"
@@ -165,7 +165,8 @@ export default function PWAInstallBanner() {
             </button>
           </div>
           <p className="text-xs ink-secondary mb-4 leading-relaxed">
-            Di Safari iOS, tambahkan halaman ini ke layar utama melalui dua langkah berikut:
+            Di Safari iOS, tambahkan <strong>SINGGAH</strong> ke layar utama agar dapat membaca offline
+            dan mengaktifkan notifikasi Ayat Hari Ini:
           </p>
           <ol className="text-xs ink-primary space-y-3 mb-5">
             <li className="flex items-start gap-2.5">

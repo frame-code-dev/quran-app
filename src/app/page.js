@@ -15,9 +15,11 @@ async function getSuratList() {
 }
 
 export const metadata = {
-  title: "Al-Qur'an Al-Karim — Tilawah, Tafsir & Muraja'ah",
+  title: {
+    absolute: "SINGGAH — Tempat Berhenti Sejenak untuk Membaca dan Merenung",
+  },
   description:
-    "Ruang baca Al-Qur'an digital yang tenang dengan terjemahan Indonesia, murattal 5 qari, mode mushaf fokus, hafalan, dan tadabbur tafsir Kemenag RI.",
+    "Tempat berhenti sejenak untuk membaca dan merenung. Ruang baca Al-Qur'an digital yang tenang dengan terjemahan Indonesia, murattal 5 qari, mode mushaf fokus, hafalan, tadabbur tafsir Kemenag RI, dan pengingat ayat harian.",
 };
 
 export default async function Home() {

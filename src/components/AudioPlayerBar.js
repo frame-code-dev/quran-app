@@ -290,8 +290,8 @@ export default function AudioPlayerBar({
           title: currentTrack.title || "Lantunan Al-Qur'an",
           artist: reciterName,
           album: currentTrack.suratNamaLatin
-            ? `QS. ${currentTrack.suratNamaLatin}`
-            : "Al-Qur'an Al-Karim",
+            ? `QS. ${currentTrack.suratNamaLatin} • SINGGAH`
+            : "SINGGAH — Membaca & Merenung",
         });
 
         navigator.mediaSession.playbackState = isPlaying ? "playing" : "paused";
@@ -323,7 +323,7 @@ export default function AudioPlayerBar({
 
     ctx.fillStyle = "#A3CFBB";
     ctx.font = "600 20px sans-serif";
-    ctx.fillText(currentTrack?.title || "Al-Qur'an Al-Karim", 24, 44);
+    ctx.fillText(currentTrack?.title || "SINGGAH", 24, 44);
 
     ctx.fillStyle = "#9CA69F";
     ctx.font = "15px sans-serif";
@@ -401,7 +401,7 @@ export default function AudioPlayerBar({
         pipWin.document.body.style.padding = "0";
         pipWin.document.body.style.backgroundColor = "#161E1B";
         pipWin.document.body.style.color = "#F5F2EA";
-        pipWin.document.title = `Al-Qur'an — ${currentTrack?.title || "Murattal"}`;
+        pipWin.document.title = `SINGGAH — ${currentTrack?.title || "Murattal"}`;
 
         setPipContainer(pipWin.document.body);
         setIsPipActive(true);
@@ -812,7 +812,7 @@ function PipPortalContent({
       <div className="flex items-center justify-between pb-2 border-b border-white/10">
         <div className="truncate">
           <h4 className="text-xs font-semibold text-white truncate leading-tight">
-            {currentTrack?.title || "Al-Qur'an Al-Karim"}
+            {currentTrack?.title || "SINGGAH"}
           </h4>
           <p className="text-[10px] text-stone-400 truncate leading-tight">{reciterName}</p>
         </div>

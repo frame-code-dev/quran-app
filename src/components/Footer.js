@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Copy, Check, ExternalLink, HeartHandshake } from "lucide-react";
+import { SinggahMark } from "./SinggahLogo";
 
 export default function Footer({ compact = false }) {
   const [copied, setCopied] = useState(false);
@@ -43,13 +44,13 @@ export default function Footer({ compact = false }) {
                 <span>Dukungan Operasional &amp; Amal Jariyah</span>
               </div>
               <h3 className="font-editorial text-lg font-semibold ink-primary">
-                Menjaga Ruang Baca Ini Tetap Tenang &amp; Bebas Iklan
+                Menjaga SINGGAH Tetap Tenang &amp; Bebas Iklan
               </h3>
               {!compact && (
                 <p className="text-xs ink-secondary leading-relaxed">
-                  Dikembangkan secara mandiri oleh <strong>Rifjan Jundila</strong> agar setiap muslim
-                  dapat membaca, menyimak murattal, dan mentadabburi Al-Qur&apos;an tanpa gangguan iklan.
-                  Jika aplikasi ini membawa manfaat, Anda dapat turut mendukung biaya server dan pemeliharaan.
+                  <strong>SINGGAH</strong> dikembangkan secara mandiri oleh <strong>Rifjan Jundila</strong>{" "}
+                  sebagai tempat berhenti sejenak untuk membaca dan merenungi Al-Qur&apos;an tanpa gangguan iklan.
+                  Jika ruang ini membawa ketenangan dan manfaat, Anda dapat turut mendukung biaya server dan pemeliharaan.
                 </p>
               )}
             </div>
@@ -93,8 +94,13 @@ export default function Footer({ compact = false }) {
 
         {/* Attribution & Colophon */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs ink-muted pt-1">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="font-editorial font-semibold ink-primary">Al-Qur&apos;an Al-Karim</span>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="inline-flex items-center gap-1.5 font-editorial font-semibold tracking-[0.12em] uppercase ink-primary">
+              <SinggahMark className="w-4 h-4 text-[#1B4332] dark:text-[#52A37C]" accentColor="#9A7B4F" />
+              <span>SINGGAH</span>
+            </span>
+            <span>•</span>
+            <span className="italic">Tempat berhenti sejenak untuk membaca dan merenung.</span>
             <span>•</span>
             <span>
               Teks Arab, terjemahan &amp; tafsir Kemenag RI bersumber dari{" "}
