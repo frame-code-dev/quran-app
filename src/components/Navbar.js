@@ -14,6 +14,8 @@ import {
   Moon,
   BookOpenText,
   Monitor,
+  Bell,
+  BellRing,
 } from "lucide-react";
 import {
   getLastRead,
@@ -22,32 +24,47 @@ import {
   getAllNotes,
   getReadingTheme,
   applyReadingTheme,
+  getDailyNotifPrefs,
   attachDialogOutsideClickFallback,
 } from "@/utils/quranStorage";
+import SinggahLogo from "./SinggahLogo";
+import DailyNotificationControl from "./DailyNotificationControl";
 
 export default function Navbar({
   searchQuery,
   setSearchQuery,
   externalDrawerOpen,
   setExternalDrawerOpen,
+  externalDrawerTab,
+  setExternalDrawerTab,
 }) {
   const [lastRead, setLastRead] = useState(null);
   const [bookmarks, setBookmarks] = useState([]);
   const [notes, setNotes] = useState([]);
   const [readingTheme, setReadingTheme] = useState("system");
+  const [dailyNotifEnabled, setDailyNotifEnabled] = useState(false);
   const [internalDrawerOpen, setInternalDrawerOpen] = useState(false);
-  const [drawerTab, setDrawerTab] = useState("bookmarks"); // 'bookmarks' | 'notes' | 'appearance'
+  const [internalDrawerTab, setInternalDrawerTab] = useState("bookmarks"); // 'bookmarks' | 'notes' | 'reminders' | 'appearance'
 
   const dialogRef = useRef(null);
   const isDrawerOpen =
     externalDrawerOpen !== undefined ? externalDrawerOpen : internalDrawerOpen;
   const setIsDrawerOpen = setExternalDrawerOpen || setInternalDrawerOpen;
+  const drawerTab =
+    externalDrawerTab !== undefined ? externalDrawerTab : internalDrawerTab;
+  const setDrawerTab = setExternalDrawerTab || setInternalDrawerTab;
 
   const syncData = () => {
     setLastRead(getLastRead());
     setBookmarks(getBookmarks());
     setNotes(getAllNotes());
     setReadingTheme(getReadingTheme());
+    const notifPrefs = getDailyNotifPrefs();
+    const granted =
+      typeof window !== "undefined" &&
+      "Notification" in window &&
+      Notification.permission === "granted";
+    setDailyNotifEnabled(Boolean(notifPrefs?.enabled && granted));
   };
 
   useEffect(() => {
@@ -110,32 +127,9 @@ export default function Navbar({
     <>
       <header className="sticky top-0 z-30 border-b border-theme backdrop-blur-md transition-colors duration-200 bg-[var(--bg-canvas)]/90">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          {/* Editorial Brand Masthead */}
-          <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <div
-              className="w-9 h-9 rounded-xl flex items-center justify-center border transition-colors"
-              style={{
-                backgroundColor: "var(--brand-forest)",
-                borderColor: "var(--brand-forest)",
-                color: "#FAF8F2",
-              }}
-              aria-hidden="true"
-            >
-              {/* Clean geometric Rub el Hizb octagonal mark */}
-              <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.6">
-                <rect x="5" y="5" width="14" height="14" rx="1.5" />
-                <rect x="5" y="5" width="14" height="14" rx="1.5" transform="rotate(45 12 12)" />
-                <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
-              </svg>
-            </div>
-            <div className="leading-tight">
-              <span className="font-editorial font-semibold text-base sm:text-lg tracking-tight ink-primary block">
-                Al-Qur&apos;an
-              </span>
-              <span className="text-[11px] ink-muted hidden sm:block tracking-wide">
-                Tilawah • Tafsir • Muraja&apos;ah
-              </span>
-            </div>
+          {/* Editorial Brand Masthead — SINGGAH */}
+          <Link href="/" className="flex items-center group shrink-0" aria-label="SINGGAH — Beranda">
+            <SinggahLogo variant="lockup" size="md" showTagline />
           </Link>
 
           {/* Desktop Search Bar (Home) */}
@@ -183,7 +177,34 @@ export default function Navbar({
 
             <button
               type="button"
-              onClick={() => setIsDrawerOpen(true)}
+              onClick={() => {
+                setDrawerTab("reminders");
+                setIsDrawerOpen(true);
+              }}
+              className="relative inline-flex items-center justify-center w-8 h-8 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1.5 gap-1.5 text-xs font-medium rounded-xl surface-card border border-theme ink-primary hover:border-[var(--brand-brass)] transition-colors cursor-pointer"
+              aria-label="Atur notifikasi Ayat Hari Ini"
+              title="Pengingat Ayat Hari Ini"
+            >
+              {dailyNotifEnabled ? (
+                <BellRing className="w-3.5 h-3.5 text-emerald-700" />
+              ) : (
+                <Bell className="w-3.5 h-3.5 ink-muted" />
+              )}
+              <span className="hidden lg:inline">Pengingat</span>
+              {dailyNotifEnabled && (
+                <span
+                  className="w-1.5 h-1.5 rounded-full bg-emerald-600 absolute top-1.5 right-1.5 sm:static"
+                  aria-hidden="true"
+                />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (drawerTab === "reminders") setDrawerTab("bookmarks");
+                setIsDrawerOpen(true);
+              }}
               className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-xl surface-card border border-theme ink-primary hover:border-[var(--border-strong)] transition-colors cursor-pointer"
               aria-label="Buka koleksi tersimpan dan preferensi baca"
             >
@@ -217,7 +238,7 @@ export default function Navbar({
                 Ruang Pribadi &amp; Tampilan
               </h2>
               <p className="text-xs ink-muted">
-                Ayat tersimpan, catatan hati, dan kenyamanan baca
+                Ayat tersimpan, catatan hati, pengingat harian, dan kenyamanan baca
               </p>
             </div>
             <button
@@ -231,11 +252,16 @@ export default function Navbar({
           </div>
 
           {/* Drawer Tabs */}
-          <div className="px-4 pt-3 pb-2 border-b border-theme flex gap-1.5">
+          <div className="px-4 pt-3 pb-2 border-b border-theme grid grid-cols-4 gap-1">
             {[
-              { id: "bookmarks", label: `Tersimpan (${bookmarks.length})`, icon: BookMarked },
+              { id: "bookmarks", label: `Simpan (${bookmarks.length})`, icon: BookMarked },
               { id: "notes", label: `Catatan (${notes.length})`, icon: PenLine },
-              { id: "appearance", label: "Tampilan", icon: BookOpenText },
+              {
+                id: "reminders",
+                label: dailyNotifEnabled ? "Notif •" : "Notif",
+                icon: dailyNotifEnabled ? BellRing : Bell,
+              },
+              { id: "appearance", label: "Tema", icon: BookOpenText },
             ].map((t) => {
               const Icon = t.icon;
               const active = drawerTab === t.id;
@@ -244,14 +270,14 @@ export default function Navbar({
                   key={t.id}
                   type="button"
                   onClick={() => setDrawerTab(t.id)}
-                  className={`flex-1 py-2 px-2 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                  className={`py-2 px-1.5 rounded-xl text-[11px] font-medium flex items-center justify-center gap-1 transition-colors cursor-pointer ${
                     active
                       ? "bg-[#1B4332] text-white"
                       : "surface-elevated ink-secondary hover:ink-primary"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{t.label}</span>
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">{t.label}</span>
                 </button>
               );
             })}
@@ -367,7 +393,10 @@ export default function Navbar({
               </>
             )}
 
-            {/* TAB 3: READING APPEARANCE */}
+            {/* TAB 3: DAILY VERSE REMINDERS */}
+            {drawerTab === "reminders" && <DailyNotificationControl variant="full" />}
+
+            {/* TAB 4: READING APPEARANCE */}
             {drawerTab === "appearance" && (
               <div className="space-y-4">
                 <div>

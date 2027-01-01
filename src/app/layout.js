@@ -1,15 +1,45 @@
+import Script from "next/script";
 import "./globals.css";
 import PWAInstallBanner from "@/components/PWAInstallBanner";
+import DailyNotificationBootstrap from "@/components/DailyNotificationBootstrap";
 
 export const metadata = {
-  title: "Al-Qur'an Al-Karim — Tilawah, Tafsir & Muraja'ah",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://singgah.app"),
+  title: {
+    default: "SINGGAH — Tempat Berhenti Sejenak untuk Membaca dan Merenung",
+    template: "%s — SINGGAH",
+  },
+  applicationName: "SINGGAH",
   description:
-    "Ruang baca Al-Qur'an digital yang tenang dan nyaman dengan teks Arab standar Kemenag RI, terjemahan, murattal 5 qari, mode mushaf fokus, hafalan muraja'ah, dan catatan tadabbur pribadi.",
+    "SINGGAH — Tempat berhenti sejenak untuk membaca dan merenung. Ruang baca Al-Qur'an digital yang tenang dengan teks Arab standar Kemenag RI, terjemahan, murattal 5 qari, mode mushaf fokus, hafalan muraja'ah, catatan tadabbur pribadi, dan pengingat ayat harian.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Al-Qur'an",
+    title: "SINGGAH",
+  },
+  openGraph: {
+    title: "SINGGAH — Tempat Berhenti Sejenak untuk Membaca dan Merenung",
+    description:
+      "Ruang baca Al-Qur'an digital yang tenang dan bebas iklan dengan tafsir Kemenag RI, murattal 5 qari, mode mushaf fokus, dan pengingat ayat harian.",
+    siteName: "SINGGAH",
+    locale: "id_ID",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "SINGGAH — Tempat berhenti sejenak untuk membaca dan merenung",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SINGGAH — Membaca & Merenung",
+    description:
+      "Tempat berhenti sejenak untuk membaca dan merenung. Ruang baca Al-Qur'an digital bebas iklan.",
+    images: ["/og-image.png"],
   },
   icons: {
     icon: [
@@ -28,29 +58,15 @@ export const viewport = {
   themeColor: "#1B4332",
 };
 
-const themeInitScript = `
-(function() {
-  try {
-    var saved = localStorage.getItem('quran_reading_theme');
-    var meta = document.querySelector('meta[name="color-scheme"]');
-    if (saved === 'dark' || saved === 'light' || saved === 'mushaf') {
-      document.documentElement.dataset.theme = saved;
-      if (meta) meta.setAttribute('content', saved === 'dark' ? 'dark' : 'light');
-    } else if (meta) {
-      meta.setAttribute('content', 'light dark');
-    }
-  } catch (e) {}
-})();
-`;
-
 export default function RootLayout({ children }) {
   return (
     <html lang="id" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <meta name="color-scheme" content="light dark" />
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="antialiased min-h-screen selection:bg-emerald-800/15 selection:text-emerald-950">
+        <Script src="/theme-init.js" strategy="beforeInteractive" />
+        <DailyNotificationBootstrap />
         <PWAInstallBanner />
         {children}
       </body>

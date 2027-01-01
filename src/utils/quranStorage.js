@@ -248,9 +248,9 @@ export function getContextualGreetingAndSunnah(now = new Date()) {
   const isNight = hour >= 19 || hour < 4;
   const isMorning = hour >= 4 && hour < 11;
 
-  let timeLabel = "Tilawah Harian";
+  let timeLabel = "Singgah Harian";
   let subtitle =
-    "Luangkan jeda sejenak untuk membaca, menyimak murattal, dan merenungi petunjuk Al-Qur'an.";
+    "Tempat berhenti sejenak untuk membaca, menyimak murattal, dan merenungi petunjuk Al-Qur'an.";
 
   if (isFridayWindow) {
     timeLabel = "Keutamaan Hari Jumat";
@@ -350,4 +350,61 @@ export function attachDialogOutsideClickFallback(dialogEl, onDismiss) {
     dialogEl.removeEventListener("pointerdown", handleDown);
     dialogEl.removeEventListener("pointerup", handleUp);
   };
+}
+
+// --- 8. Preferensi Notifikasi Ayat Hari Ini (Key baru: singgah_daily_notif_prefs) ---
+export const DAILY_NOTIF_STORAGE_KEY = "singgah_daily_notif_prefs";
+
+export function detectLocalTimeZone() {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Jakarta";
+  } catch {
+    return "Asia/Jakarta";
+  }
+}
+
+export function getDefaultDailyNotifPrefs() {
+  return {
+    enabled: false,
+    time: "07:00",
+    timezone: detectLocalTimeZone(),
+    lastNotifiedDate: null,
+    pushSubscribed: false,
+    updatedAt: null,
+  };
+}
+
+export function getDailyNotifPrefs() {
+  if (typeof window === "undefined") return getDefaultDailyNotifPrefs();
+  try {
+    const raw = localStorage.getItem(DAILY_NOTIF_STORAGE_KEY);
+    if (!raw) return getDefaultDailyNotifPrefs();
+    const parsed = JSON.parse(raw);
+    return {
+      ...getDefaultDailyNotifPrefs(),
+      ...parsed,
+      time:
+        typeof parsed?.time === "string" && /^\d{2}:\d{2}$/.test(parsed.time)
+          ? parsed.time
+          : "07:00",
+    };
+  } catch {
+    return getDefaultDailyNotifPrefs();
+  }
+}
+
+export function saveDailyNotifPrefs(partial) {
+  if (typeof window === "undefined") return getDefaultDailyNotifPrefs();
+  const next = {
+    ...getDailyNotifPrefs(),
+    ...partial,
+    updatedAt: Date.now(),
+  };
+  try {
+    localStorage.setItem(DAILY_NOTIF_STORAGE_KEY, JSON.stringify(next));
+    notifyStorageChange();
+  } catch {
+    // ignore quota errors
+  }
+  return next;
 }

@@ -381,3 +381,13 @@ dialog.app-drawer::backdrop {
     text-wrap: balance;
   }
 }
+
+/* Accessible focus ring for native switch/checkbox controls (WCAG 1.4.11) */
+input[type="checkbox"][switch] {
+  accent-color: var(--brand-forest);
+}
+
+input[type="checkbox"][switch]:focus-visible {
+  outline: 3px solid var(--brand-brass);
+  outline-offset: 3px;
+}

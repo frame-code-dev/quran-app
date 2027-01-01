@@ -22,6 +22,7 @@ import SuratCard from "./SuratCard";
 import AudioPlayerBar from "./AudioPlayerBar";
 import ReflectionModal from "./ReflectionModal";
 import VerseStoryModal from "./VerseStoryModal";
+import DailyNotificationControl from "./DailyNotificationControl";
 import Footer from "./Footer";
 import { getDailyVerse, getRandomVerse } from "@/utils/dailyVerse";
 import { executeLocalSmartSearch } from "@/utils/quranSearch";
@@ -47,6 +48,7 @@ export default function HomeClientView({ initialSuratList = [] }) {
   const [category, setCategory] = useState("all"); // 'all' | 'juz_amma' | 'makkiyyah' | 'madaniyyah' | 'memorizing'
   const [activeBottomTab, setActiveBottomTab] = useState("home");
   const [isKoleksiDrawerOpen, setIsKoleksiDrawerOpen] = useState(false);
+  const [koleksiDrawerTab, setKoleksiDrawerTab] = useState("bookmarks");
 
   const [lastRead, setLastRead] = useState(null);
   const [memorizeMap, setMemorizeMap] = useState({});
@@ -204,6 +206,8 @@ export default function HomeClientView({ initialSuratList = [] }) {
         setSearchQuery={setSearchQuery}
         externalDrawerOpen={isKoleksiDrawerOpen}
         setExternalDrawerOpen={setIsKoleksiDrawerOpen}
+        externalDrawerTab={koleksiDrawerTab}
+        setExternalDrawerTab={setKoleksiDrawerTab}
       />
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 mt-5 sm:mt-8 space-y-7">
@@ -214,9 +218,11 @@ export default function HomeClientView({ initialSuratList = [] }) {
               <div className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-widest text-[#D4B680]">
                 <Clock className="w-3.5 h-3.5" />
                 <span>{contextInfo.timeLabel}</span>
+                <span className="opacity-50">•</span>
+                <span>SINGGAH</span>
               </div>
               <h1 className="font-editorial text-2xl sm:text-4xl font-semibold tracking-tight text-white leading-tight">
-                Tenangkan Hati Bersama Kalam Ilahi
+                Singgah Sejenak untuk Membaca &amp; Merenung
               </h1>
               <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
                 {contextInfo.subtitle}
@@ -290,7 +296,7 @@ export default function HomeClientView({ initialSuratList = [] }) {
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-theme">
             <div className="flex items-center gap-2">
               <span className="text-[11px] font-semibold uppercase tracking-widest ink-brass">
-                Renungan Hari Ini
+                Ayat Hari Ini
               </span>
               <span className="ink-muted text-xs">•</span>
               <Link
@@ -356,6 +362,15 @@ export default function HomeClientView({ initialSuratList = [] }) {
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
+
+          {/* Daily Verse Notification Quick Control */}
+          <DailyNotificationControl
+            variant="compact"
+            onOpenSettings={() => {
+              setKoleksiDrawerTab("reminders");
+              setIsKoleksiDrawerOpen(true);
+            }}
+          />
         </section>
 
         {/* 3. SEARCH, LIFE TOPICS & SURAH FILTER */}

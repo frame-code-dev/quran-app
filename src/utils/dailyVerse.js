@@ -273,6 +273,31 @@ export const CURATED_DAILY_VERSES = [
 ];
 
 /**
+ * Mengembalikan tanggal lokal dalam format YYYY-MM-DD pada timezone tertentu.
+ */
+export function getDateKeyInTimeZone(date = new Date(), timeZone = "Asia/Jakarta") {
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(date);
+    const year = parts.find((p) => p.type === "year")?.value;
+    const month = parts.find((p) => p.type === "month")?.value;
+    const day = parts.find((p) => p.type === "day")?.value;
+    if (year && month && day) return `${year}-${month}-${day}`;
+  } catch {
+    // Fallback ke tanggal lokal perangkat
+  }
+  const d = new Date(date);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+/**
  * Mengambil ayat harian berdasarkan tanggal (deterministik per hari).
  * Setiap pergantian hari (00:00), ayat akan berganti secara otomatis.
  */
@@ -288,6 +313,53 @@ export function getDailyVerse(date = new Date()) {
   return {
     ...CURATED_DAILY_VERSES[index],
     index,
+  };
+}
+
+/**
+ * Mengambil ayat harian secara deterministik sesuai tanggal kalender pada timezone tertentu,
+ * agar notifikasi server (Web Push) dan kartu di perangkat pengguna selalu identik.
+ */
+export function getDailyVerseInTimeZone(timeZone = "Asia/Jakarta", date = new Date()) {
+  const dateKey = getDateKeyInTimeZone(date, timeZone);
+  const [y, m, d] = dateKey.split("-").map(Number);
+  const utcDate = new Date(Date.UTC(y, (m || 1) - 1, d || 1));
+  const utcStart = new Date(Date.UTC(y, 0, 0));
+  const dayOfYear = Math.floor((utcDate - utcStart) / (1000 * 60 * 60 * 24));
+  const index = Math.abs(dayOfYear) % CURATED_DAILY_VERSES.length;
+
+  return {
+    ...CURATED_DAILY_VERSES[index],
+    index,
+    dateKey,
+  };
+}
+
+/**
+ * Membentuk payload notifikasi Ayat Hari Ini SINGGAH yang ringkas dan syahdu.
+ */
+export function buildDailyVerseNotificationPayload(verse, dateKey) {
+  const v = verse || getDailyVerse();
+  const key = dateKey || v.dateKey || getDateKeyInTimeZone();
+  const snippet =
+    v.teksIndonesia && v.teksIndonesia.length > 135
+      ? `${v.teksIndonesia.slice(0, 132).trim()}...`
+      : v.teksIndonesia || "";
+
+  return {
+    title: `SINGGAH • QS. ${v.suratNamaLatin}: ${v.nomorAyat}`,
+    body: `"${snippet}" — Berhenti sejenak untuk membaca & merenung.`,
+    url: `/surat/${v.suratNomor}?ayat=${v.nomorAyat}&from=daily-notif#ayat-${v.nomorAyat}`,
+    tag: `singgah-daily-verse-${key}`,
+    icon: "/icons/icon-192x192.png",
+    badge: "/icons/badge-72x72.png",
+    dateKey: key,
+    verse: {
+      suratNomor: v.suratNomor,
+      suratNamaLatin: v.suratNamaLatin,
+      nomorAyat: v.nomorAyat,
+      teksIndonesia: v.teksIndonesia,
+    },
   };
 }
 

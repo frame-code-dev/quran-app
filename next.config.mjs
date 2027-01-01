@@ -2,6 +2,7 @@ import withPWAInit, { runtimeCaching as defaultRuntimeCaching } from "@ducanh291
 
 const withPWA = withPWAInit({
   dest: "public",
+  customWorkerSrc: "worker",
   cacheOnFrontEndNav: false,
   aggressiveFrontEndNavCaching: false,
   reloadOnOnline: true,
