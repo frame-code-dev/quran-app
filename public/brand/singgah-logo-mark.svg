@@ -1,0 +1,8 @@
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>SINGGAH — Minimalist Sanctuary Mark</title>
+  <path d="M12 48.5V31C12 20 21 13 32 8.5C43 13 52 20 52 31V48.5C46 45.5 37.5 46.5 32 53C26.5 46.5 18 45.5 12 48.5Z" stroke="#1B4332" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16.5 53C22.2 51 27.6 52.2 32 56.5C36.4 52.2 41.8 51 47.5 53" stroke="#1B4332" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+  <path d="M32 15.5L35.4 19.8L32 24.1L28.6 19.8L32 15.5Z" fill="#9A7B4F"/>
+  <rect x="24.5" y="28.5" width="4.4" height="14.5" rx="2.2" fill="#1B4332"/>
+  <rect x="35.1" y="28.5" width="4.4" height="14.5" rx="2.2" fill="#1B4332"/>
+</svg>
