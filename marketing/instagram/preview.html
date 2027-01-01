@@ -28,6 +28,14 @@
     .ig-tile { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #1B4332; border-radius: 4px; }
     .ig-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .ig-tag { position: absolute; bottom: 8px; left: 8px; background: rgba(18, 43, 32, 0.85); color: #F7F4EC; font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 999px; }
+    .logo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .logo-card { background: #FFFEFA; border: 1px solid #E5DFD3; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .logo-stage { height: 180px; border-radius: 14px; display: flex; align-items: center; justify-content: center; padding: 18px; overflow: hidden; }
+    .logo-stage.light { background: #FFFFFF; border: 1px solid #EFECE3; }
+    .logo-stage.dark { background: #1B4332; }
+    .logo-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .logo-caption { font-size: 12px; color: #4A4640; display: flex; flex-direction: column; gap: 2px; }
+    .logo-caption strong { color: #14221B; font-size: 13px; }
     @media (max-width: 760px) { .hero-block { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -35,11 +43,71 @@
   <div class="wrap">
     <header>
       <div>
-        <h1>SINGGAH — Pratinjau 4 Feed Instagram</h1>
-        <p class="meta">1 Hero Full Standalone + 3 Feed Seri Grid Profil (1080 × 1350 px, Rasio 4:5)</p>
+        <h1>SINGGAH — Marketing Kit: Logo &amp; 4 Feed Instagram</h1>
+        <p class="meta">Logo Pack (SVG &amp; PNG) + 1 Hero Full Standalone + 3 Feed Seri Grid Profil (1080 × 1350 px)</p>
       </div>
-      <p class="meta">Aset final: <code>marketing/instagram/exports/</code></p>
+      <p class="meta">Aset final: <code>marketing/logo/</code> &amp; <code>marketing/instagram/exports/</code></p>
     </header>
+
+    <section>
+      <div class="section-title">Logo Pack SINGGAH — Minimalist Sanctuary (<code>marketing/logo/</code>)</div>
+      <div class="logo-grid">
+        <div class="logo-card">
+          <div class="logo-stage dark" style="padding:0;">
+            <img src="../logo/singgah-avatar-instagram-1080x1080.png" alt="Avatar Instagram SINGGAH" style="width:148px;height:148px;border-radius:50%;border:2px solid #D4B680;" />
+          </div>
+          <div class="logo-caption">
+            <strong>Avatar Profil Instagram</strong>
+            <code>singgah-avatar-instagram-1080x1080.png</code>
+          </div>
+        </div>
+        <div class="logo-card">
+          <div class="logo-stage light">
+            <img src="../logo/singgah-logo-white-bg-1080x1080.png" alt="Logo SINGGAH Latar Putih" />
+          </div>
+          <div class="logo-caption">
+            <strong>Logo Utama (White BG)</strong>
+            <code>singgah-logo-white-bg-1080x1080.png</code>
+          </div>
+        </div>
+        <div class="logo-card">
+          <div class="logo-stage light">
+            <img src="../logo/singgah-logo-tile-1024x1024.png" alt="App Tile SINGGAH" />
+          </div>
+          <div class="logo-caption">
+            <strong>App Tile Transparan</strong>
+            <code>singgah-logo-tile-1024x1024.png</code>
+          </div>
+        </div>
+        <div class="logo-card">
+          <div class="logo-stage light">
+            <img src="../logo/singgah-mark-forest-1024x1024.png" alt="Mark Forest SINGGAH" />
+          </div>
+          <div class="logo-caption">
+            <strong>Emblem Transparan (Terang)</strong>
+            <code>singgah-mark-forest.svg / .png</code>
+          </div>
+        </div>
+        <div class="logo-card">
+          <div class="logo-stage light">
+            <img src="../logo/singgah-lockup-light-2000x560.png" alt="Lockup Light SINGGAH" />
+          </div>
+          <div class="logo-caption">
+            <strong>Horizontal Lockup (Terang)</strong>
+            <code>singgah-lockup-light-2000x560.png</code>
+          </div>
+        </div>
+        <div class="logo-card">
+          <div class="logo-stage dark">
+            <img src="../logo/singgah-lockup-dark-2000x560.png" alt="Lockup Dark SINGGAH" />
+          </div>
+          <div class="logo-caption">
+            <strong>Horizontal Lockup (Gelap)</strong>
+            <code>singgah-lockup-dark-2000x560.png</code>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section>
       <div class="section-title">1 Feed Full — Hero Brand Reveal (Standalone / Pinned Post)</div>
@@ -60,7 +128,7 @@
       <div class="ig-profile-mock">
         <div class="ig-head">
           <div class="ig-avatar">
-            <img src="../../public/icons/icon-512x512.png" alt="SINGGAH Avatar" />
+            <img src="../logo/singgah-avatar-instagram-1080x1080.png" alt="SINGGAH Avatar" />
           </div>
           <div>
             <div style="font-weight:700; font-size:16px;">singgah.app</div>

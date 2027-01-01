@@ -1,0 +1,14 @@
+<svg viewBox="0 0 880 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>SINGGAH Lockup (Dark Background)</title>
+  <rect x="28" y="36" width="168" height="168" rx="38" fill="#F7F4EC" fill-opacity="0.1" stroke="#D4B680" stroke-opacity="0.45" stroke-width="1.8"/>
+  <rect x="37" y="45" width="150" height="150" rx="30" stroke="#D4B680" stroke-opacity="0.2" stroke-width="1"/>
+  <g transform="translate(56 64) scale(1.75)">
+    <path d="M12 48.5V31C12 20 21 13 32 8.5C43 13 52 20 52 31V48.5C46 45.5 37.5 46.5 32 53C26.5 46.5 18 45.5 12 48.5Z" stroke="#F7F4EC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16.5 53C22.2 51 27.6 52.2 32 56.5C36.4 52.2 41.8 51 47.5 53" stroke="#F7F4EC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.52"/>
+    <path d="M32 15.5L35.4 19.8L32 24.1L28.6 19.8L32 15.5Z" fill="#D4B680"/>
+    <rect x="24.5" y="28.5" width="4.4" height="14.5" rx="2.2" fill="#F7F4EC"/>
+    <rect x="35.1" y="28.5" width="4.4" height="14.5" rx="2.2" fill="#F7F4EC"/>
+  </g>
+  <text x="232" y="132" fill="#FFFFFF" font-family="Lora, Georgia, serif" font-size="74" font-weight="600" letter-spacing="14">SINGGAH</text>
+  <text x="234" y="176" fill="#D4B680" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="22" font-weight="500" letter-spacing="0.4">Tempat berhenti sejenak untuk membaca dan merenung.</text>
+</svg>
