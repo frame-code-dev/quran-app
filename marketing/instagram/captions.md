@@ -69,3 +69,17 @@ Agar 3 feed seri tampil rapi dari **Kiri → Tengah → Kanan** (`01/03 | 02/03 
 > Tautan tersedia di bio. Mari singgah hari ini.
 >
 > #SINGGAH #AyatHariIni #ArRad28 #PengingatHarian #MembacaDanMerenung
+
+---
+
+### 5. Feed Editorial — `05-feed-singgah-quies.png` (*Singgah Quies*)
+> **Singgah Quies.**
+> *Quies* (/ˈkwi.eːs/) berarti ketenangan, istirahat, atau keheningan jiwa.
+>
+> Kita sering mengira istirahat cukup dengan berhenti bergerak — padahal yang paling lelah sering kali adalah batin yang terus bising.
+>
+> Di **SINGGAH**, berhenti sejenak berarti memberi hati ruang untuk menepi: membaca Al-Qur'an pelan-pelan, tanpa iklan, tanpa keramaian, hingga jiwa kembali menemukan keheningannya (*as-sakinah*).
+>
+> Luangkan lima menit hari ini. Tautan tersedia di bio.
+>
+> #SinggahQuies #SINGGAH #KeheninganJiwa #AsSakinah #RuangBacaAlQuran
