@@ -292,6 +292,10 @@ export default function AudioPlayerBar({
           album: currentTrack.suratNamaLatin
             ? `QS. ${currentTrack.suratNamaLatin} • SINGGAH`
             : "SINGGAH — Membaca & Merenung",
+          artwork: [
+            { src: "/icons/icon-192x192.png", sizes: "192x192", type: "image/png" },
+            { src: "/icons/icon-512x512.png", sizes: "512x512", type: "image/png" },
+          ],
         });
 
         navigator.mediaSession.playbackState = isPlaying ? "playing" : "paused";
