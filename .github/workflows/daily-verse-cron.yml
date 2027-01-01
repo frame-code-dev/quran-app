@@ -1,0 +1,69 @@
+name: SINGGAH Daily Verse Notification Cron
+
+on:
+  schedule:
+    # Jalan setiap jam (menit ke-5) untuk mendukung jam pilihan pengguna di WIB/WITA/WIT
+    - cron: "5 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Kirim paksa ke semua subscriber untuk pengujian (0 = normal, 1 = paksa)"
+        required: false
+        default: "0"
+        type: choice
+        options:
+          - "0"
+          - "1"
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch-daily-verse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check secrets configuration
+        id: check
+        env:
+          APP_URL: ${{ secrets.SINGGAH_APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "::notice::SINGGAH_APP_URL atau CRON_SECRET belum diatur di Repository Secrets GitHub. Lewati eksekusi cron."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Trigger /api/cron/daily-verse (with Render cold-start tolerance)
+        if: steps.check.outputs.ready == 'true'
+        env:
+          APP_URL: ${{ secrets.SINGGAH_APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          FORCE_FLAG: ${{ inputs.force || '0' }}
+        run: |
+          node -e '
+            const baseUrl = process.env.APP_URL.replace(/\/$/, "");
+            const force = process.env.FORCE_FLAG === "1" ? "?force=1" : "";
+            const url = `${baseUrl}/api/cron/daily-verse${force}`;
+            const authHeader = ["Bearer", process.env.CRON_SECRET].join(" ");
+            async function run() {
+              for (let attempt = 1; attempt <= 3; attempt++) {
+                try {
+                  const res = await fetch(url, {
+                    headers: { authorization: authHeader },
+                    signal: AbortSignal.timeout(90000),
+                  });
+                  const text = await res.text();
+                  console.log(`Attempt ${attempt} (${res.status}):`, text);
+                  if (res.ok) return;
+                  if (res.status < 500) process.exit(1);
+                } catch (err) {
+                  console.warn(`Attempt ${attempt} failed:`, err.message);
+                }
+                if (attempt < 3) await new Promise((r) => setTimeout(r, 10000));
+              }
+              process.exit(1);
+            }
+            run();
+          '
