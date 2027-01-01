@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, initial-scale=1.0" />
+  <title>SINGGAH — 01 Full Hero Brand Reveal (1080x1350)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #122B20;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      width: 1080px;
+      height: 1350px;
+      position: relative;
+      background: linear-gradient(162deg, #10261C 0%, #1B4332 48%, #133124 85%, #0D2018 100%);
+      color: #F7F4EC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 104px 108px;
+      overflow: hidden;
+    }
+    /* Subtle atmospheric glow & monumental ghost arch */
+    .glow-top {
+      position: absolute;
+      width: 820px;
+      height: 820px;
+      top: -190px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 182, 128, 0.16) 0%, rgba(45, 106, 79, 0.08) 44%, transparent 72%);
+      pointer-events: none;
+    }
+    .glow-bottom {
+      position: absolute;
+      width: 700px;
+      height: 520px;
+      bottom: -240px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45, 106, 79, 0.28) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .ghost-arch {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.065;
+      pointer-events: none;
+    }
+    /* Editorial archival double frame */
+    .frame-outer {
+      position: absolute;
+      inset: 42px;
+      border: 1.5px solid rgba(212, 182, 128, 0.34);
+      border-radius: 34px;
+      pointer-events: none;
+    }
+    .frame-inner {
+      position: absolute;
+      inset: 58px;
+      border: 1px solid rgba(212, 182, 128, 0.15);
+      border-radius: 24px;
+      pointer-events: none;
+    }
+    .top-meta {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #D4B680;
+    }
+    .diamond {
+      width: 8px;
+      height: 8px;
+      transform: rotate(45deg);
+      background: #D4B680;
+      display: inline-block;
+    }
+    .bismillah {
+      font-family: 'Amiri', serif;
+      font-size: 34px;
+      color: rgba(247, 244, 236, 0.65);
+      letter-spacing: 0.02em;
+    }
+    /* Center Brand Reveal */
+    .center-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 34px;
+      margin-top: -12px;
+    }
+    .emblem-wrap {
+      width: 230px;
+      height: 230px;
+      border-radius: 56px;
+      background: linear-gradient(145deg, rgba(247, 244, 236, 0.11), rgba(247, 244, 236, 0.03));
+      border: 1.8px solid rgba(212, 182, 128, 0.48);
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .emblem-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 44px;
+      border: 1px solid rgba(212, 182, 128, 0.22);
+    }
+    .brand-name {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 112px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+      color: #FFFFFF;
+      line-height: 1.02;
+    }
+    .ornament-line {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      width: 340px;
+    }
+    .ornament-line span.line {
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(212, 182, 128, 0.72), transparent);
+    }
+    .tagline {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1.48;
+      color: #EFECE3;
+      max-width: 720px;
+    }
+    .sub-caption {
+      font-size: 21px;
+      line-height: 1.65;
+      color: rgba(226, 232, 228, 0.76);
+      max-width: 640px;
+    }
+    /* Bottom Pillar Strip */
+    .bottom-meta {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    .pillars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(247, 244, 236, 0.08);
+      border: 1px solid rgba(212, 182, 128, 0.28);
+      font-size: 18px;
+      font-weight: 500;
+      color: #F2EFE6;
+      letter-spacing: 0.02em;
+    }
+    .footer-handle {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(212, 182, 128, 0.85);
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="glow-top"></div>
+    <div class="glow-bottom"></div>
+    <div class="ghost-arch">
+      <svg width="920" height="920" viewBox="0 0 64 64" fill="none">
+        <path d="M12 48.5V31C12 20 21 13 32 8.5C43 13 52 20 52 31V48.5C46 45.5 37.5 46.5 32 53C26.5 46.5 18 45.5 12 48.5Z" stroke="#F7F4EC" stroke-width="0.9"/>
+      </svg>
+    </div>
+    <div class="frame-outer"></div>
+    <div class="frame-inner"></div>
+
+    <div class="top-meta">
+      <div class="kicker">
+        <span class="diamond"></span>
+        <span>Memperkenalkan</span>
+        <span class="diamond"></span>
+      </div>
+      <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+    </div>
+
+    <div class="center-stage">
+      <div class="emblem-wrap">
+        <svg width="144" height="144" viewBox="0 0 64 64" fill="none">
+          <path d="M12 48.5V31C12 20 21 13 32 8.5C43 13 52 20 52 31V48.5C46 45.5 37.5 46.5 32 53C26.5 46.5 18 45.5 12 48.5Z" stroke="#F7F4EC" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16.5 53C22.2 51 27.6 52.2 32 56.5C36.4 52.2 41.8 51 47.5 53" stroke="#F7F4EC" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.52"/>
+          <path d="M32 15.5L35.4 19.8L32 24.1L28.6 19.8L32 15.5Z" fill="#D4B680"/>
+          <rect x="24.5" y="28.5" width="4.4" height="14.5" rx="2.2" fill="#F7F4EC"/>
+          <rect x="35.1" y="28.5" width="4.4" height="14.5" rx="2.2" fill="#F7F4EC"/>
+        </svg>
+      </div>
+
+      <h1 class="brand-name">SINGGAH</h1>
+
+      <div class="ornament-line">
+        <span class="line"></span>
+        <span class="diamond"></span>
+        <span class="line"></span>
+      </div>
+
+      <p class="tagline">&ldquo;Tempat berhenti sejenak untuk membaca dan merenung.&rdquo;</p>
+
+      <p class="sub-caption">
+        Ruang baca Al-Qur&apos;an digital yang teduh, privat, dan bebas iklan — hadir untuk menemani jeda harian Anda bersama kalam Ilahi.
+      </p>
+    </div>
+
+    <div class="bottom-meta">
+      <div class="pillars">
+        <span class="pill">Mushaf Fokus</span>
+        <span class="pill">Tafsir Kemenag RI</span>
+        <span class="pill">Ayat Hari Ini</span>
+        <span class="pill">Bebas Iklan</span>
+      </div>
+      <div class="footer-handle">Ruang Baca Al-Qur&apos;an Digital • PWA</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, initial-scale=1.0" />
+  <title>SINGGAH — 02 Feed 1: Filosofi Jeda (1080x1350)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #F7F4EC;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      width: 1080px;
+      height: 1350px;
+      position: relative;
+      background: linear-gradient(165deg, #FAF7EF 0%, #F5F0E3 55%, #EEE6D5 100%);
+      color: #1C1917;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 96px 104px;
+      overflow: hidden;
+    }
+    /* Subtle continuous brass horizon line connecting Feed 1 -> Feed 2 -> Feed 3 */
+    .grid-connector {
+      position: absolute;
+      top: 176px;
+      left: 104px;
+      right: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, rgba(154, 123, 79, 0.25) 0%, rgba(154, 123, 79, 0.72) 100%);
+      pointer-events: none;
+    }
+    .frame-border {
+      position: absolute;
+      inset: 42px;
+      border: 1.5px solid rgba(27, 67, 50, 0.16);
+      border-radius: 32px;
+      pointer-events: none;
+    }
+    .arch-decor {
+      position: absolute;
+      right: -140px;
+      bottom: 80px;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+    .header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 34px;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #9A7B4F;
+    }
+    .step-num {
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(27, 67, 50, 0.08);
+      color: #1B4332;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+    .main {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      margin: auto 0;
+    }
+    .pause-emblem {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .pause-pill {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: #1B4332;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 32px rgba(27, 67, 50, 0.22);
+    }
+    .pause-label {
+      font-size: 20px;
+      font-weight: 600;
+      color: #2D6A4F;
+      letter-spacing: 0.06em;
+    }
+    h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 76px;
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: -0.015em;
+      color: #14221B;
+    }
+    h1 em {
+      font-style: italic;
+      color: #2D6A4F;
+      font-weight: 500;
+    }
+    .lead {
+      font-size: 27px;
+      line-height: 1.62;
+      color: #4A4640;
+      max-width: 760px;
+    }
+    .callout-card {
+      margin-top: 8px;
+      background: #FFFEFA;
+      border: 1.5px solid #DFD7C8;
+      border-left: 5px solid #9A7B4F;
+      border-radius: 22px;
+      padding: 32px 36px;
+      box-shadow: 0 16px 38px rgba(28, 25, 23, 0.05);
+    }
+    .callout-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9A7B4F;
+      margin-bottom: 10px;
+    }
+    .callout-text {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 29px;
+      line-height: 1.48;
+      color: #1C1917;
+    }
+    .footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+      border-top: 1.5px solid rgba(27, 67, 50, 0.14);
+    }
+    .brand-foot {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-foot-name {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: #1B4332;
+    }
+    .foot-note {
+      font-size: 18px;
+      color: #706A61;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="frame-border"></div>
+    <div class="grid-connector"></div>
+    <div class="arch-decor">
+      <svg width="620" height="620" viewBox="0 0 64 64" fill="none">
+        <path d="M12 48.5V31C12 20 21 13 32 8.5C43 13 52 20 52 31V48.5C46 45.5 37.5 46.5 32 53C26.5 46.5 18 45.5 12 48.5Z" stroke="#1B4332" stroke-width="1.6"/>
+        <rect x="24.5" y="28.5" width="4.4" height="14.5" rx="2.2" fill="#1B4332"/>
+        <rect x="35.1" y="28.5" width="4.4" height="14.5" rx="2.2" fill="#1B4332"/>
+      </svg>
+    </div>
+
+    <div class="header">
+      <div class="step-badge">Filosofi Ruang Jeda</div>
+      <div class="step-num">01 / 03</div>
+    </div>
+
+    <div class="main">
+      <div class="pause-emblem">
+        <div class="pause-pill">
+          <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
+            <path d="M12 48.5V31C12 20 21 13 32 8.5C43 13 52 20 52 31V48.5C46 45.5 37.5 46.5 32 53C26.5 46.5 18 45.5 12 48.5Z" stroke="#F7F4EC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 15.5L35.4 19.8L32 24.1L28.6 19.8L32 15.5Z" fill="#D4B680"/>
+            <rect x="24.5" y="28.5" width="4.4" height="14.5" rx="2.2" fill="#F7F4EC"/>
+            <rect x="35.1" y="28.5" width="4.4" height="14.5" rx="2.2" fill="#F7F4EC"/>
+          </svg>
+        </div>
+        <span class="pause-label">Tentang Nama SINGGAH</span>
+      </div>
+
+      <h1>Hari berjalan begitu cepat.<br /><em>Berhenti sejenak.</em></h1>
+
+      <p class="lead">
+        Di antara linimasa yang bising dan pekerjaan yang tak pernah habis, hati kita sering lupa mengambil napas tenang bersama Al-Qur&apos;an.
+      </p>
+
+      <div class="callout-card">
+        <div class="callout-title">Makna Singgah</div>
+        <p class="callout-text">
+          &ldquo;Tempat berhenti sejenak untuk membaca dan merenung — tanpa iklan, tanpa keramaian, hanya Anda dan kalam Ilahi.&rdquo;
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="brand-foot">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+          <path d="M12 48.5V31C12 20 21 13 32 8.5C43 13 52 20 52 31V48.5C46 45.5 37.5 46.5 32 53C26.5 46.5 18 45.5 12 48.5Z" stroke="#1B4332" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32 15.5L35.4 19.8L32 24.1L28.6 19.8L32 15.5Z" fill="#9A7B4F"/>
+          <rect x="24.5" y="28.5" width="4.6" height="14.5" rx="2.3" fill="#1B4332"/>
+          <rect x="34.9" y="28.5" width="4.6" height="14.5" rx="2.3" fill="#1B4332"/>
+        </svg>
+        <span class="brand-foot-name">SINGGAH</span>
+      </div>
+      <span class="foot-note">Membaca &amp; Merenung →</span>
+    </div>
+  </div>
+</body>
+</html>

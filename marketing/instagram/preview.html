@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SINGGAH — Pratinjau 4 Feed Instagram (1 Full + 3 Grid Seri)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #F7F4EC;
+      color: #1C1917;
+      padding: 40px 24px 64px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #DFD7C8; padding-bottom: 20px; }
+    h1 { font-family: 'Lora', serif; font-size: 28px; color: #1B4332; }
+    p.meta { font-size: 14px; color: #706A61; }
+    .section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: #9A7B4F; margin-bottom: 14px; }
+    .hero-block { display: grid; grid-template-columns: minmax(280px, 420px) 1fr; gap: 32px; align-items: center; background: #FFFEFA; border: 1px solid #E5DFD3; border-radius: 24px; padding: 28px; }
+    .hero-block img { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 18px 40px rgba(27, 67, 50, 0.15); }
+    .ig-profile-mock { background: #FFFFFF; border: 1px solid #E5DFD3; border-radius: 28px; padding: 28px; box-shadow: 0 14px 36px rgba(28, 25, 23, 0.06); }
+    .ig-head { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid #EFECE3; }
+    .ig-avatar { width: 68px; height: 68px; border-radius: 50%; overflow: hidden; border: 2px solid #9A7B4F; padding: 2px; background: #1B4332; }
+    .ig-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+    .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .ig-tile { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #1B4332; border-radius: 4px; }
+    .ig-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ig-tag { position: absolute; bottom: 8px; left: 8px; background: rgba(18, 43, 32, 0.85); color: #F7F4EC; font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 999px; }
+    @media (max-width: 760px) { .hero-block { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>SINGGAH — Pratinjau 4 Feed Instagram</h1>
+        <p class="meta">1 Hero Full Standalone + 3 Feed Seri Grid Profil (1080 × 1350 px, Rasio 4:5)</p>
+      </div>
+      <p class="meta">Aset final: <code>marketing/instagram/exports/</code></p>
+    </header>
+
+    <section>
+      <div class="section-title">1 Feed Full — Hero Brand Reveal (Standalone / Pinned Post)</div>
+      <div class="hero-block">
+        <img src="./exports/01-full-hero-brand-reveal.png" alt="SINGGAH Full Hero Brand Reveal" />
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <h2 style="font-family:'Lora',serif; font-size:24px; color:#14221B;">01-full-hero-brand-reveal.png</h2>
+          <p style="font-size:14px; line-height:1.7; color:#4A4640;">
+            Postingan pembuka sekaligus identitas utama <strong>SINGGAH</strong>. Cocok dipasang sebagai <em>Pinned Post</em> di profil Instagram agar setiap pengunjung langsung menangkap logo <em>Minimalist Sanctuary</em>, nama brand, dan tagline <em>&ldquo;Tempat berhenti sejenak untuk membaca dan merenung.&rdquo;</em>
+          </p>
+          <p style="font-size:13px; color:#706A61;">Ukuran: <strong>1080 × 1350 px</strong> (4:5 Portrait)</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">Simulasi Baris Grid Profil Instagram (3 Feed Seri Selaras)</div>
+      <div class="ig-profile-mock">
+        <div class="ig-head">
+          <div class="ig-avatar">
+            <img src="../../public/icons/icon-512x512.png" alt="SINGGAH Avatar" />
+          </div>
+          <div>
+            <div style="font-weight:700; font-size:16px;">singgah.app</div>
+            <div style="font-size:13px; color:#4A4640; margin-top:3px;">
+              <strong>SINGGAH</strong> — Tempat berhenti sejenak untuk membaca dan merenung.
+            </div>
+            <div style="font-size:12px; color:#706A61; margin-top:2px;">
+              Ruang baca Al-Qur&apos;an digital • Tafsir Kemenag RI • Ayat Hari Ini • Bebas Iklan
+            </div>
+          </div>
+        </div>
+
+        <div class="ig-grid">
+          <div class="ig-tile">
+            <img src="./exports/02-feed-1-filosofi-jeda.png" alt="Feed 1 Filosofi Jeda" />
+            <span class="ig-tag">Kiri • Upload ke-3</span>
+          </div>
+          <div class="ig-tile">
+            <img src="./exports/03-feed-2-fitur-aplikasi.png" alt="Feed 2 Fitur SINGGAH" />
+            <span class="ig-tag">Tengah • Upload ke-2</span>
+          </div>
+          <div class="ig-tile">
+            <img src="./exports/04-feed-3-ayat-harian-cta.png" alt="Feed 3 Ayat Hari Ini" />
+            <span class="ig-tag">Kanan • Upload ke-1</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
