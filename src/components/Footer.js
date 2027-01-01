@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { Copy, Check, ExternalLink, HeartHandshake } from "lucide-react";
 import { SinggahMark } from "./SinggahLogo";
 
@@ -101,6 +102,13 @@ export default function Footer({ compact = false }) {
             </span>
             <span>•</span>
             <span className="italic">Tempat berhenti sejenak untuk membaca dan merenung.</span>
+            <span>•</span>
+            <Link
+              href="/tentang"
+              className="text-emerald-700 hover:underline font-medium"
+            >
+              Tentang SINGGAH
+            </Link>
             <span>•</span>
             <span>
               Teks Arab, terjemahan &amp; tafsir Kemenag RI bersumber dari{" "}

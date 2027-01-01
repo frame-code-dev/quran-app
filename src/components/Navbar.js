@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Search,
   X,
@@ -16,6 +17,7 @@ import {
   Monitor,
   Bell,
   BellRing,
+  Info,
 } from "lucide-react";
 import {
   getLastRead,
@@ -46,6 +48,8 @@ export default function Navbar({
   const [internalDrawerOpen, setInternalDrawerOpen] = useState(false);
   const [internalDrawerTab, setInternalDrawerTab] = useState("bookmarks"); // 'bookmarks' | 'notes' | 'reminders' | 'appearance'
 
+  const pathname = usePathname();
+  const isAboutPage = pathname === "/tentang";
   const dialogRef = useRef(null);
   const isDrawerOpen =
     externalDrawerOpen !== undefined ? externalDrawerOpen : internalDrawerOpen;
@@ -157,12 +161,12 @@ export default function Navbar({
             </div>
           )}
 
-          {/* Right Tools: Last Read & Koleksi Tersimpan */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Right Tools: Last Read, Tentang, Pengingat & Koleksi */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {lastRead && (
               <Link
                 href={`/surat/${lastRead.nomor}?ayat=${lastRead.ayat || 1}#ayat-${lastRead.ayat || 1}`}
-                className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-xl surface-brass-soft border border-theme ink-primary hover:border-[var(--brand-brass)] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 sm:px-3 py-1.5 rounded-xl surface-brass-soft border border-theme ink-primary hover:border-[var(--brand-brass)] transition-colors"
                 title={`Lanjutkan bacaan: QS. ${lastRead.namaLatin} Ayat ${lastRead.ayat || 1}`}
               >
                 <Bookmark className="w-3.5 h-3.5 ink-brass fill-current shrink-0" />
@@ -174,6 +178,21 @@ export default function Navbar({
                 </span>
               </Link>
             )}
+
+            <Link
+              href="/tentang"
+              aria-current={isAboutPage ? "page" : undefined}
+              aria-label="Tentang SINGGAH"
+              title="Tentang SINGGAH"
+              className={`inline-flex items-center justify-center w-8 h-8 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1.5 gap-1.5 text-xs font-medium rounded-xl border transition-colors ${
+                isAboutPage
+                  ? "border-[#1B4332] surface-accent-soft text-emerald-800 dark:text-emerald-300 font-semibold"
+                  : "surface-card border-theme ink-primary hover:border-[var(--brand-brass)]"
+              }`}
+            >
+              <Info className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden sm:inline">Tentang</span>
+            </Link>
 
             <button
               type="button"
